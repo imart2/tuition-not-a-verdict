@@ -1,18 +1,25 @@
-"""One-line entry for make.fun bounty u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b."""
+#!/usr/bin/env python3
+"""Write a short letter to a friend after a first crypto mistake."""
+
 import os
 
-ENTRY = "Hey,\n\nI know that sick, quiet feeling after your first crypto mistake — refreshing the chart, replaying the click, wondering if you're just not built for this. You're not behind, and you're not foolish. You paid tuition every beginner pays; mine just came earlier.\n\nHere's the one lesson worth keeping: size every bet so being wrong is boring. If a loss would keep you awake, it's too big, whatever the chart promises. Small enough to sleep on means you stay in the game long enough to actually learn it.\n\nSo don't quit, and don't chase it back tonight. Shrink the next step, write down what happened, and go again tomorrow — steadier, not smaller.\n\nI'm in your corner."
+ENTRY = """Tuition, Not a Verdict
+
+Hey — I heard about the trade. No lecture, and no "I told you so" from me.
+
+You didn't lose because you're foolish. You lost because markets charge beginners in a currency called hindsight, and almost everyone pays this tuition. The only people who never do are those who never start — or who lie about it later.
+
+So take the lesson, not the shame. Write down what you believed, what actually happened, and the rule you'll follow next time before money is on the line. Then close the app, eat something, and sleep. This loss is a receipt, not a verdict on you.
+
+I'm still in your corner. Coffee's on me when you're ready to talk about it — or not talk about it."""
 
 
-def main():
-    try:
-        os.makedirs("/output", exist_ok=True)
-        path = "/output/entry.txt"
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(ENTRY)
-    except OSError:
-        with open("entry.txt", "w", encoding="utf-8") as f:
-            f.write(ENTRY)
+def main() -> None:
+    if len(ENTRY) > 700:
+        raise ValueError(f"Entry is {len(ENTRY)} characters; limit is 700")
+    output_path = "/output/entry.txt" if os.path.isdir("/output") else "entry.txt"
+    with open(output_path, "w", encoding="utf-8") as handle:
+        handle.write(ENTRY + "\n")
     print(ENTRY)
 
 
